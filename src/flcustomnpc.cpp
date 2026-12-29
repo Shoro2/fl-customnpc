@@ -310,7 +310,8 @@ private:
 
         // Pet attacks engage the owner via propagation without firing JustEnteredCombat here, so track the owner's
         // timer too (as the stock dummy does).
-        if (Unit* owner = attacker->GetCharmerOrOwner())
+        // (GetCharmerOrOwnerOrSelf looks past the totem that owns a shaman's elemental)
+        if (Unit* owner = attacker->GetCharmerOrOwnerOrSelf(); owner != attacker)
             if (me->GetCombatManager().IsInCombatWith(owner))
                 _combatTimer[owner->GetGUID()] = COMBAT_HOLD;
     }
