@@ -12,6 +12,7 @@
 #include "PassiveAI.h"
 #include "MoveSpline.h"
 #include "SpellInfo.h"
+#include "TemporarySummon.h"
 #include "Transport.h"
 #include <unordered_map>
 
